@@ -45,7 +45,8 @@ function toStep(raw: string): TextStep {
     line = colon[2];
   }
   let items = splitTopLevel(line, ";");
-  if (items.length < 2) {
+  // A leftover ":" means a long lead-in ("If poor sleep, legs heavy: cap at 3 km"), not a list.
+  if (items.length < 2 && !line.includes(":")) {
     const commas = splitTopLevel(line, ",");
     items = commas.length >= 3 ? commas : [];
   }
@@ -66,6 +67,11 @@ export function parseSteps(value: string | null | undefined): TextStep[] {
     .split(/\r?\n/)
     .map((l) => l.replace(BULLET, "").trim())
     .filter(Boolean);
-  const pieces = lines.length > 1 ? lines : sentences(lines[0] ?? "");
-  return pieces.map(toStep);
+  // Split every line into sentences too, so "a; b. c; d" never swallows the ".".
+  // A leading clock time ("05:10–06:20. Warm-up") becomes a label like "05:10 WIB —".
+  return lines
+    .flatMap((l) =>
+      sentences(l.replace(/^(\d{1,2}:\d{2}(?:–\d{1,2}:\d{2})?)\.\s+/, "$1 — ")),
+    )
+    .map(toStep);
 }

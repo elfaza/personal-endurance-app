@@ -3989,5 +3989,6 @@ select:disabled {
 .step-body ul {
   margin: 0;
   padding-left: 18px;
+  list-style: disc;
   color: var(--muted);
 }
