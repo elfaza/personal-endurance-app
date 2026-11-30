@@ -1,4 +1,5 @@
 "use client";
+import { StepList } from "@/components/ui/structured-text";
 import { Flag, Pencil, Plus, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import type { Goal } from "@/lib/domain";
@@ -93,7 +94,7 @@ export function GoalCard({
               : `${new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date(`${goal.targetMonth}-01T12:00:00+07:00`))} · flexible target`
             : "Add a race, a distance, or a new adventure."}
         </p>
-        {goal?.notes ? <p className="helper">{goal.notes}</p> : null}
+        <StepList value={goal?.notes} />
         {goal ? (
           <>
             <div className="goal-progress-text">

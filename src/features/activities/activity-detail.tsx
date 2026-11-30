@@ -1,4 +1,5 @@
 "use client";
+import { StepList } from "@/components/ui/structured-text";
 import Link from "next/link";
 import useSWR from "swr";
 import { useState } from "react";
@@ -378,10 +379,14 @@ export function ActivityDetail({ id }: { id: string }) {
               <NotebookPen size={14} /> YOUR FIELD NOTES
             </span>
             <h2>How it felt</h2>
-            <p>
-              {feedback?.notes ||
-                "No notes yet. A few words after training can tell you as much as the numbers."}
-            </p>
+            {feedback?.notes ? (
+              <StepList value={feedback.notes} />
+            ) : (
+              <p>
+                No notes yet. A few words after training can tell you as much as
+                the numbers.
+              </p>
+            )}
             {workout ? (
               <Button variant="ghost" onClick={() => setEditor(workout)}>
                 Open workout journal

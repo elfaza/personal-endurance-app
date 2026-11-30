@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { StructuredField } from "@/components/ui/structured-text";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -375,18 +376,22 @@ function EditorForm({ onClose, workout: w, date, duplicate }: EditorProps) {
                 <input type="checkbox" {...form.register("optional")} />
                 Optional / tentative session
               </label>
-              <label className="full">
-                Session description
-                <textarea {...form.register("description")} rows={2} />
-              </label>
-              <label className="full">
-                Personal notes
-                <textarea {...form.register("notes")} rows={2} />
-              </label>
-              <label className="full">
-                Session goal
-                <textarea {...form.register("goal")} rows={2} />
-              </label>
+              {(
+                [
+                  ["Session description", "description"],
+                  ["Personal notes", "notes"],
+                  ["Session goal", "goal"],
+                ] as const
+              ).map(([label, name]) => (
+                <StructuredField
+                  key={name}
+                  label={label}
+                  value={form.watch(name) ?? ""}
+                  textarea={() => (
+                    <textarea {...form.register(name)} rows={4} />
+                  )}
+                />
+              ))}
               {existing &&
               ["Completed", "Partially Completed"].includes(
                 watchedStatus ?? "",

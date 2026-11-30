@@ -1,4 +1,5 @@
 "use client";
+import { StepList } from "@/components/ui/structured-text";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, type FormEvent } from "react";
@@ -212,7 +213,9 @@ export function FoodJournal() {
                         {Math.round(total.fat)} g
                       </p>
                       {meal.notes ? (
-                        <p className="food-notes">{meal.notes}</p>
+                        <div className="food-notes">
+                          <StepList value={meal.notes} />
+                        </div>
                       ) : null}
                       <span className="wellness-tag">
                         {meal.items.some((i) => i.basis === "ai-estimate")

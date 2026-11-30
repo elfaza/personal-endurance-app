@@ -1,4 +1,5 @@
 "use client";
+import { StructuredField } from "@/components/ui/structured-text";
 import { useState } from "react";
 import { NotebookPen } from "lucide-react";
 import type { Feedback, Workout } from "@/lib/domain";
@@ -112,14 +113,17 @@ function JournalFields({
           </select>
         </label>
       ))}
-      <label className="full">
-        How did it feel?
-        <textarea
-          rows={3}
-          value={journal.notes}
-          onChange={(e) => setJournal({ ...journal, notes: e.target.value })}
-        />
-      </label>
+      <StructuredField
+        label="How did it feel?"
+        value={journal.notes}
+        textarea={() => (
+          <textarea
+            rows={3}
+            value={journal.notes}
+            onChange={(e) => setJournal({ ...journal, notes: e.target.value })}
+          />
+        )}
+      />
       <label className="full">
         Reason for skipped training
         <input
