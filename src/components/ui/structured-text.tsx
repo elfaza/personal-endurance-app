@@ -47,8 +47,12 @@ export function StructuredField({
   const [editing, setEditing] = useState(() => value.trim().length === 0);
   const wrapper = useRef<HTMLDivElement>(null);
   const showList = !editing && value.trim().length > 0;
+  // Focus only after the user taps Edit, never on mount (empty fields start in edit mode).
+  const focusNext = useRef(false);
   useEffect(() => {
-    if (editing) wrapper.current?.querySelector("textarea")?.focus();
+    if (editing && focusNext.current)
+      wrapper.current?.querySelector("textarea")?.focus();
+    focusNext.current = false;
   }, [editing]);
   if (!showList) {
     return (
@@ -74,7 +78,10 @@ export function StructuredField({
           type="button"
           className="structured-edit"
           disabled={disabled}
-          onClick={() => setEditing(true)}
+          onClick={() => {
+            focusNext.current = true;
+            setEditing(true);
+          }}
         >
           <Pencil size={13} /> Edit
         </button>
